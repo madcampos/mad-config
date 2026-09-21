@@ -4,10 +4,10 @@
 /// <reference types="@types/node" />
 
 import { parseArgs, styleText } from 'node:util';
-import { cleanup, confirm, prompt, showHelp } from '../src/util/cli.mjs';
-import { execDependency, initRepo, installDependencies } from '../src/util/dependencies.mjs';
-import { copyTemplateDir, copyTemplateFile, readPackageJson, readTemplateFile, updatePackageJson, writeTextFile } from '../src/util/files.mjs';
-import { initGit } from '../src/util/git.mjs';
+import { cleanup, confirm, prompt, showHelp } from '../src/util/cli.js';
+import { execDependency, initRepo, installDependencies } from '../src/util/dependencies.js';
+import { copyTemplateDir, copyTemplateFile, readPackageJson, readTemplateFile, updatePackageJson, writeTextFile } from '../src/util/files.js';
+import { initGit } from '../src/util/git.js';
 
 /**
  * @typedef {object} PackageJsonTemplate

@@ -4,9 +4,9 @@
 /// <reference types="@types/node" />
 
 import { parseArgs, styleText } from 'node:util';
-import { cleanup, prompt, showHelp } from '../src/util/cli.mjs';
-import { updateDependencies } from '../src/util/dependencies.mjs';
-import { copyTemplateFile, readPackageJson, readTemplateFile, updatePackageJson } from '../src/util/files.mjs';
+import { cleanup, prompt, showHelp } from '../src/util/cli.js';
+import { updateDependencies } from '../src/util/dependencies.js';
+import { copyTemplateFile, readPackageJson, readTemplateFile, updatePackageJson } from '../src/util/files.js';
 
 // #region Config
 /**

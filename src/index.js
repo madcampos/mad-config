@@ -7,7 +7,7 @@
 export {
 	changelogFromCommits,
 	rssChangelogFromCommits
-} from './util/changelog.mjs';
+} from './util/changelog.js';
 
 export {
 	copyTemplateFile,
@@ -19,7 +19,7 @@ export {
 	wirteRssNewItem,
 	writeChangelogFile,
 	writeTextFile
-} from './util/files.mjs';
+} from './util/files.js';
 
 export {
 	commitChangelog,
@@ -31,18 +31,18 @@ export {
 	getLastCommitDate,
 	initGit,
 	pushChanges
-} from './util/git.mjs';
+} from './util/git.js';
 
 export {
 	execDependency,
 	initRepo,
 	installDependencies,
 	updateDependencies
-} from './util/dependencies.mjs';
+} from './util/dependencies.js';
 
 export {
 	cleanup,
 	confirm,
 	prompt,
 	showHelp
-} from './util/cli.mjs';
+} from './util/cli.js';

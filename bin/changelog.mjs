@@ -3,9 +3,9 @@
 /// <reference types="@types/node" />
 
 import { parseArgs } from 'node:util';
-import { changelogFromCommits, rssChangelogFromCommits } from '../src/util/changelog.mjs';
-import { showHelp } from '../src/util/cli.mjs';
-import { getPackageVersion, wirteRssNewItem, writeChangelogFile } from '../src/util/files.mjs';
+import { changelogFromCommits, rssChangelogFromCommits } from '../src/util/changelog.js';
+import { showHelp } from '../src/util/cli.js';
+import { getPackageVersion, wirteRssNewItem, writeChangelogFile } from '../src/util/files.js';
 import {
 	commitChangelog,
 	createGitTag,
@@ -15,7 +15,7 @@ import {
 	getFromRef,
 	getLastCommitDate,
 	pushChanges
-} from '../src/util/git.mjs';
+} from '../src/util/git.js';
 
 // #region Config
 const config = /** @type {const} */ ({

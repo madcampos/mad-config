@@ -46,7 +46,7 @@
 		"bin/**/*"
 	],
 	"exports": {
-		".": "./src/index.mjs"
+		".": "./src/index.js"
 	},
 	"types": "./src/index.d.ts",
 	"bin": {

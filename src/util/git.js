@@ -72,8 +72,6 @@ export function getFromRef(latestVersion, originalFromRef) {
  *
  * @param {string | undefined} fromRef - The starting reference (exclusive).
  * @param {string} toRef - The ending reference (inclusive).
- *
- * @returns {import('./changelog.mjs').Commit[]} An array of commit objects.
  */
 export function getCommits(fromRef, toRef) {
 	const logOutput = invokeGit('log', fromRef ? `${fromRef}...` : '', toRef, "--pretty=format:'%h%x09%s'");
@@ -82,6 +80,7 @@ export function getCommits(fromRef, toRef) {
 	const commits = lines.map((line) => {
 		const [hash = '', message = ''] = line.split('\t');
 
+		/** @type {import('./changelog.js').Commit} */
 		const commit = {
 			hash,
 			message
