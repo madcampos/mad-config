@@ -35,7 +35,7 @@
 			"build": "vite build"
 		},
 		"vitest": {
-			"browsers": "playwright install chromium",
+			"browsers": "pnpm dlx playwright install chromium",
 			"test": "vitest"
 		}
 	}
