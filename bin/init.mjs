@@ -18,6 +18,7 @@ import { initGit } from '../src/util/git.js';
  * @property {Record<string, string>} templateScripts.wrangler
  * @property {Record<string, string>} templateScripts.vite
  * @property {Record<string, string>} templateScripts.vitest
+ * @property {Record<string, string>} templateScripts.publish
  */
 
 // #region Config
@@ -70,12 +71,12 @@ try {
 	switch (license) {
 		case 'mit':
 			console.log(styleText('cyan', 'Saving licence file'));
-			await copyTemplateFile('licenses/mit.txt', './LICENSE.md');
+			await copyTemplateFile('licenses/mit.txt', './LICENSE');
 			await updatePackageJson({ license: 'MIT' });
 			break;
 		case 'lgpl':
 			console.log(styleText('cyan', 'Saving licence file'));
-			await copyTemplateFile('licenses/lgpl.txt', './LICENSE.md');
+			await copyTemplateFile('licenses/lgpl.txt', './LICENSE');
 			await updatePackageJson({ license: 'LGPL-3' });
 			break;
 		default:
@@ -154,6 +155,19 @@ try {
 	}
 	// #endregion
 
+	// #region Publish script
+	if (await confirm('Do you want to add publish scripts?', options.yes)) {
+		await copyTemplateFile('build.ts', 'scripts/build.ts');
+
+		console.log(styleText('cyan', 'Updating package.json scripts'));
+		packageJson.scripts = {
+			...packageJson.scripts,
+			...packageJsonTemplate.templateScripts.publish
+		};
+		await updatePackageJson({ scripts: packageJson.scripts });
+	}
+	// #endregion
+
 	// #region Vite/Vitest
 	if (await confirm('Do you want to add vite?', options.yes)) {
 		console.log(styleText('cyan', 'Installing dependencies'));
@@ -175,20 +189,20 @@ try {
 			...packageJsonTemplate.templateScripts.vite
 		};
 		await updatePackageJson({ scripts: packageJson.scripts });
+	}
 
-		if (await confirm('Do you want to add vitest?', options.yes)) {
-			console.log(styleText('cyan', 'Installing dependencies'));
-			installDependencies(true, 'vitest', '@vitest/coverage-v8', '@vitest/browser-playwright');
-			await copyTemplateFile('vitest.config.ts', './vitest.config.ts');
+	if (await confirm('Do you want to add vitest?', options.yes)) {
+		console.log(styleText('cyan', 'Installing dependencies'));
+		installDependencies(true, 'vitest', '@vitest/coverage-v8', '@vitest/browser-playwright');
+		await copyTemplateFile('vitest.config.ts', './vitest.config.ts');
 
-			console.log(styleText('cyan', 'Updating package.json scripts'));
-			packageJson.scripts = {
-				...packageJson.scripts,
-				...packageJsonTemplate.templateScripts.vitest
-			};
-			await updatePackageJson({ scripts: packageJson.scripts });
-			execDependency('playwright', 'install', 'chromium');
-		}
+		console.log(styleText('cyan', 'Updating package.json scripts'));
+		packageJson.scripts = {
+			...packageJson.scripts,
+			...packageJsonTemplate.templateScripts.vitest
+		};
+		await updatePackageJson({ scripts: packageJson.scripts });
+		execDependency('playwright', 'install', 'chromium');
 	}
 	// #endregion
 
