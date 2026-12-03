@@ -52,4 +52,4 @@ jobs:
           cache: true
 
       - name: "Check files formatting"
-        run: "pnpm dlx dprint check"
+        run: "pnpm exec dprint check"
