@@ -2,6 +2,8 @@ minimumReleaseAge: 10080
 minimumReleaseAgeExclude:
   # Add packages to exclude from the minimum release age
   - "@mad-c/config"
+  - "@pnpm/exe.*"
+  - "pnpm"
 minimumReleaseAgeExcludePrune: true
 trustPolicy: "no-downgrade"
 trustPolicyIgnoreAfter: 10080
