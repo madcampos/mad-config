@@ -158,6 +158,7 @@ try {
 	// #region Publish script
 	if (await confirm('Do you want to add publish scripts?', options.yes)) {
 		await copyTemplateFile('build.ts', 'scripts/build.ts');
+		await copyTemplateFile('build.ts', 'scripts/tsconfig.build.json');
 
 		console.log(styleText('cyan', 'Updating package.json scripts'));
 		packageJson.scripts = {
